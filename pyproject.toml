@@ -1,0 +1,20 @@
+[project]
+name = "bountyops-verified-execution"
+version = "1.0.0"
+description = "BountyOps Verified Execution for CROO through Attestcoin/Creditcoin."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.12",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

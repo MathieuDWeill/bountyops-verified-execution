@@ -1,12 +1,12 @@
 # Demo Recording Runbook
 
-This package replays the completed real E2E. It does not submit new blockchain
+This demo replays the completed real E2E. It does not submit new blockchain
 transactions and does not use CROO or wallet secrets.
 
 ## Pre-Recording Check
 
 ```bash
-cd /Users/mathieu/Project/06_DoraHacks/bountyops-attestcoin-v5
+cd bountyops-verified-execution
 python3 scripts/pre_submission_check.py
 ```
 
@@ -19,7 +19,7 @@ DEMO_READY=yes
 ## Start The Dashboard
 
 ```bash
-cd /Users/mathieu/Project/06_DoraHacks/bountyops-attestcoin-v5
+cd bountyops-verified-execution
 python3 -m http.server 8080
 ```
 
@@ -29,9 +29,8 @@ Open:
 http://127.0.0.1:8080/demo/trust_console.html
 ```
 
-The dashboard uses embedded public proof as a static-safe fallback. If the
-private product API is also running, the `Refresh API` button can display live
-API state; the recording does not require it.
+The dashboard uses embedded public proof as a static-safe replay. The recording
+does not require API credentials or wallet access.
 
 ## Rendered Video
 

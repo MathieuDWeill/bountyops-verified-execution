@@ -1,1 +1,1 @@
-"""BountyOps public hackathon package."""
+"""BountyOps Verified Execution."""

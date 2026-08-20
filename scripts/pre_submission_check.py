@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the public hackathon package without touching blockchain state."""
+"""Validate the public hackathon release without touching blockchain state."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ import json
 import re
 import subprocess
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[1]
 ORDER_ID = "309537b9-d304-4ccb-ad41-b096b55f81af"
@@ -136,7 +135,7 @@ def validate_public_evidence() -> None:
 def validate_no_secrets() -> None:
     scanned = 0
     for path in ROOT.rglob("*"):
-        if path.is_dir() or ".git" in path.parts:
+        if path.is_dir() or ".git" in path.parts or ".venv" in path.parts:
             continue
         if path.suffix in {".mp4", ".jpg", ".png", ".pyc"}:
             continue

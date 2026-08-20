@@ -60,4 +60,4 @@ Full explorer links are recorded in `docs/TESTNET_PROOF.md`.
 - Creditcoin verification receipt is required for policy pass.
 - Evidence is bound to the CROO order id.
 - Replay chain records the blocked, verified, executed and delivered states.
-- Secrets are not needed for the public replay package.
+- Secrets are not needed for the public replay.

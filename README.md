@@ -75,6 +75,6 @@ python3 scripts/pre_submission_check.py
 
 ## Scope
 
-This is the hackathon release package for the completed BountyOps x
+This is the public hackathon release for the completed BountyOps x
 Attestcoin/Creditcoin E2E. It preserves public verification evidence and excludes
 SDK keys, private keys, wallet secrets, and unnecessary infrastructure details.

@@ -1,6 +1,6 @@
 # Final Audit
 
-Status: release package prepared and validated for `bountyops-attestcoin-v5`.
+Status: public release repository prepared and validated for BountyOps Verified Execution.
 
 ## What Is Included
 
@@ -27,8 +27,8 @@ Passed from the repository root:
 ```bash
 forge build
 forge test -vvv
-PYTHONPATH=src /Users/mathieu/Project/06_DoraHacks/bountyops-croo/.venv/bin/python -m pytest -q
-PYTHONPATH=src /Users/mathieu/Project/06_DoraHacks/bountyops-croo/.venv/bin/python -m ruff check .
+PYTHONPATH=src pytest -q
+PYTHONPATH=src ruff check .
 ./scripts/local_smoke_demo.sh
 python3 scripts/pre_submission_check.py
 ```
@@ -55,9 +55,6 @@ Results:
 
 ## Residual Risk
 
-The package is a public hackathon release artifact, not the private production
+The repository is a public hackathon release artifact, not the private production
 operations repository. Live requester/provider keys and operational deployment
 details remain outside this repo.
-
-The local system `python3` does not have `pytest` installed, so Python tests were
-validated through the existing local project virtualenv listed above.

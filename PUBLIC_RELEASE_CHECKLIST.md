@@ -1,6 +1,6 @@
 # Public Release Checklist
 
-Status: release candidate prepared; public push intentionally not performed.
+Status: public release candidate prepared.
 
 ## Must Preserve
 
@@ -39,8 +39,8 @@ Status: release candidate prepared; public push intentionally not performed.
 
 ## Manual Release Steps
 
-1. Review the final public diff from the private repository.
-2. Publish this sanitized `bountyops-attestcoin-v5` package only after review.
+1. Review the final public diff.
+2. Publish this sanitized repository as `MathieuDWeill/bountyops-verified-execution`.
 3. Re-run the secret scan on the public repository before publishing.
 4. Push the public repository only after the sanitized diff is reviewed.
 5. Record the public commit hash in the DoraHacks submission once published.

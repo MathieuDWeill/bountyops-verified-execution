@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Judge-friendly replay using the completed real public receipt."""
-import sys
 import json
+import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from bountyops.trust.engine import TrustEngine
 from bountyops.trust.ledger import ReplayLedger
-from bountyops.trust.models import EvidenceRequirement, EvidenceReceipt, TrustPolicy
+from bountyops.trust.models import EvidenceReceipt, EvidenceRequirement, TrustPolicy
 
 ROOT = Path(__file__).resolve().parents[1]
 ORDER_ID = "309537b9-d304-4ccb-ad41-b096b55f81af"

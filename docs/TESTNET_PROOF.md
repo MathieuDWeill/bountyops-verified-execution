@@ -14,7 +14,7 @@ Checked on 2026-08-20 without printing or committing secrets.
 - Creditcoin public RPC currently reachable at `https://rpc.cc3-testnet.creditcoin.network`, chain id `102031`.
 - Proof builder used: `https://prover.cc3-testnet.creditcoin.network`.
 
-The Creditcoin deployer wallet was funded after the initial audit. A real CROO buyer key ending in `5497` was found locally without printing or committing it. The trusted provider worker received a real `ORDER_PAID`, blocked in `WAITING_FOR_EVIDENCE`, then executed and delivered only after a real Attestcoin/Creditcoin verification emitted `EvidenceAccepted`.
+The Creditcoin deployer wallet was funded after the initial audit. The trusted provider worker received a real `ORDER_PAID`, blocked in `WAITING_FOR_EVIDENCE`, then executed and delivered only after a real Attestcoin/Creditcoin verification emitted `EvidenceAccepted`.
 
 ## Target
 

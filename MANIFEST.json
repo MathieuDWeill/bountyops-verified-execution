@@ -1,13 +1,12 @@
 {
   "name": "BountyOps Verified Execution",
-  "iteration": 5,
-  "target_repo": "bountyops-attestcoin-v5",
+  "target_repo": "MathieuDWeill/bountyops-verified-execution",
   "target_chain": {
     "name": "Creditcoin USC testnet",
     "chain_id": 102031,
     "verifier": "0x0FD2"
   },
-  "status": "completed_real_e2e_release_package",
+  "status": "completed_real_e2e_public_release",
   "proof": {
     "trust_gate": "0x33145C082811c5E88ce055DAD816aE540a89da94",
     "source_tx": "0xf8b558f2dd6161ab02ae8672f4127c15331652867f3fc2cfa9249f1a23676c67",
@@ -16,9 +15,7 @@
     "croo_delivery": "84df62bc-7136-4183-9070-677446195526"
   },
   "files": [
-    "CODEX_FINALIZE.md",
     "README.md",
-    "README_FEATURE.md",
     "contracts/BountyOpsTrustGate.sol",
     "contracts/INativeQueryVerifier.sol",
     "contracts/SourceEvidenceEmitter.sol",
@@ -27,7 +24,6 @@
     "docs/ATTESTCOIN_INTEGRATION.md",
     "docs/BUILDC_CTC_SUBMISSION.md",
     "docs/CROO_PITCH.md",
-    "docs/ITERATIONS.md",
     "scripts/attestcoin_receipt_ingest.py",
     "scripts/croo_provider_worker_trusted.py",
     "scripts/local_smoke_demo.sh",
@@ -45,6 +41,7 @@
     "dist/demo_video/bountyops_verified_execution_demo_v2.mp4",
     "dist/demo_video/bountyops_verified_execution_demo_v2_contact_sheet.jpg",
     "tests/test_contract_invariants.py",
+    "tests/test_smoke_demo.py",
     "tests/test_trust_engine.py",
     "tests/test_trust_replay.py"
   ]

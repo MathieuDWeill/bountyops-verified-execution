@@ -1,6 +1,6 @@
 {
-  "video": "/Users/mathieu/Project/06_DoraHacks/bountyops-attestcoin-v5/dist/demo_video/bountyops_verified_execution_demo_v2.mp4",
-  "contact_sheet": "/Users/mathieu/Project/06_DoraHacks/bountyops-attestcoin-v5/dist/demo_video/bountyops_verified_execution_demo_v2_contact_sheet.jpg",
+  "video": "dist/demo_video/bountyops_verified_execution_demo_v2.mp4",
+  "contact_sheet": "dist/demo_video/bountyops_verified_execution_demo_v2_contact_sheet.jpg",
   "duration_seconds": 66.330667,
   "resolution": "1920x1080",
   "voice": "en-US-GuyNeural",

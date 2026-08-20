@@ -6,11 +6,10 @@ import html
 import json
 import shutil
 import subprocess
-from urllib.request import Request, urlopen
 from pathlib import Path
+from urllib.request import Request, urlopen
 
 import edge_tts
-
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist" / "demo_video"

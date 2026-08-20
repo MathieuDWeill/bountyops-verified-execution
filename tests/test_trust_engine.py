@@ -1,10 +1,10 @@
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from bountyops.trust.engine import TrustEngine
 from bountyops.trust.models import EvidenceReceipt, EvidenceRequirement, TrustPolicy, TrustState
-
 
 REQ = EvidenceRequirement(
     name="buyer_authorization",
@@ -68,7 +68,7 @@ def test_failed_source_transaction_is_blocked():
 
 def test_operation_never_runs_before_verification():
     calls = []
-    d, value = TrustEngine().execute_if_verified(
+    _decision, value = TrustEngine().execute_if_verified(
         POLICY, [], lambda: calls.append("ran"), now=1000
     )
     assert value is None

@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
-from typing import Callable, TypeVar
+from typing import TypeVar
 
 from .ledger import ReplayLedger
 from .models import EvidenceReceipt, TrustPolicy, TrustState
