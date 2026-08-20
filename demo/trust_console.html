@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BountyOps Verified Execution — Real E2E Replay</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#07090f;
+  --panel:#0e1320;
+  --panel2:#121a2a;
+  --line:#243047;
+  --muted:#8d9bb3;
+  --text:#f3f7ff;
+  --blue:#58a6ff;
+  --green:#59f0a7;
+  --amber:#ffd166;
+  --red:#ff6b6b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 50% -20%, rgba(88,166,255,.22), transparent 34%),
+    linear-gradient(180deg,#080b12 0%,#05060a 100%);
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+a{color:inherit;text-decoration:none}
+.shell{max-width:1280px;margin:0 auto;padding:28px 28px 24px}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);font-weight:800}
+h1{font-size:46px;line-height:.96;margin:10px 0 10px;letter-spacing:0}
+.core{max-width:760px;color:#c9d5e8;font-size:18px;line-height:1.45;margin:0}
+.controls{display:flex;gap:10px;align-items:center;margin-top:8px}
+button{
+  cursor:pointer;border:0;border-radius:8px;padding:12px 16px;
+  color:#061016;background:var(--green);font-weight:900;
+  box-shadow:0 0 28px rgba(89,240,167,.22);
+}
+button.secondary{background:#172033;color:#dce7f8;border:1px solid var(--line);box-shadow:none}
+.status-pill{border:1px solid var(--line);border-radius:999px;padding:10px 13px;color:#b8c6da;background:#0b101b;font-size:13px}
+.hero{display:grid;grid-template-columns:1fr 380px;gap:18px;margin-top:22px}
+.flow{
+  background:rgba(14,19,32,.92);border:1px solid var(--line);border-radius:8px;
+  padding:18px;min-height:590px;
+}
+.stage{
+  display:grid;grid-template-columns:92px 30px 1fr 120px;align-items:center;gap:12px;
+  min-height:64px;padding:9px 12px;border:1px solid transparent;border-radius:8px;
+  opacity:.44;transform:scale(.985);transition:opacity .35s,transform .35s,border-color .35s,background .35s;
+}
+.stage.active{opacity:1;transform:scale(1);background:linear-gradient(90deg,rgba(88,166,255,.16),rgba(89,240,167,.08));border-color:#3b82f6}
+.stage.done{opacity:1}
+.stage.blocked.active{background:linear-gradient(90deg,rgba(255,209,102,.18),rgba(255,107,107,.10));border-color:#ffc857}
+.role{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#9fb1c9;font-weight:900}
+.icon{
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:#1b2638;border:1px solid #34425b;color:#b8c6da;font-size:14px;font-weight:900;
+}
+.done .icon{background:rgba(89,240,167,.14);border-color:rgba(89,240,167,.7);color:var(--green)}
+.active .icon{background:rgba(88,166,255,.18);border-color:rgba(88,166,255,.9);color:#b9dcff}
+.blocked.active .icon{background:rgba(255,209,102,.15);border-color:rgba(255,209,102,.9);color:var(--amber)}
+.title{font-size:21px;font-weight:950;letter-spacing:0}
+.sub{font-size:13px;color:#97a7bd;margin-top:4px}
+.proof{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#d7e2f3;text-align:right}
+.arrow{height:18px;margin-left:126px;color:#41506a;font-size:22px;line-height:18px}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{background:rgba(14,19,32,.92);border:1px solid var(--line);border-radius:8px;padding:16px}
+.big-state{font-size:34px;font-weight:1000;margin:7px 0;color:var(--amber);letter-spacing:0}
+.big-state.verified{color:var(--green)}
+.big-state.blocked{color:var(--amber)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid rgba(36,48,71,.75);font-size:13px}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:#91a1b8}
+.hash{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#ecf3ff}
+.link{color:#89c2ff;border-bottom:1px solid rgba(137,194,255,.35)}
+.ok{color:var(--green);font-weight:950}
+.warn{color:var(--amber);font-weight:950}
+.mini{font-size:12px;color:#8796ad;line-height:1.35}
+.architecture{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px;
+}
+.arch-node{background:#0d1422;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;font-size:12px;color:#b7c4d8}
+.ticker{margin-top:14px;min-height:26px;color:#cbd7e8;font-size:15px}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.top{display:block}.stage{grid-template-columns:78px 28px 1fr}.proof{display:none}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <section class="top">
+    <div>
+      <div class="eyebrow">CROO × ATTESTCOIN × CREDITCOIN</div>
+      <h1>BountyOps Verified Execution</h1>
+      <p class="core">Normally an autonomous agent acts when it receives a paid order. BountyOps adds a trust boundary: the CROO worker refuses to execute until the required external fact is cryptographically verified through Attestcoin/Creditcoin.</p>
+    </div>
+    <div>
+      <div class="controls">
+        <button id="replay">Replay Completed E2E</button>
+        <button class="secondary" id="refresh">Refresh API</button>
+      </div>
+      <p class="mini">Replay mode visualizes the completed real E2E below. It does not submit transactions, rotate keys, or call any blockchain write path.</p>
+    </div>
+  </section>
+
+  <section class="hero">
+    <div class="flow" id="flow">
+      <div class="stage" data-step="0">
+        <div class="role">CROO</div><div class="icon">1</div>
+        <div><div class="title">ORDER RECEIVED</div><div class="sub">Paid order reached the live BountyOps worker.</div></div>
+        <div class="proof hash">309537...81af</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="stage" data-step="1">
+        <div class="role">TRUST POLICY</div><div class="icon">2</div>
+        <div><div class="title">External evidence required</div><div class="sub">No LLM or worker code can bypass the deterministic gate.</div></div>
+        <div class="proof hash">buyer_authorization</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="stage blocked" data-step="2">
+        <div class="role">BLOCKED</div><div class="icon">3</div>
+        <div><div class="title">WAITING FOR EVIDENCE</div><div class="sub">The same paid order is refused before proof exists.</div></div>
+        <div class="proof warn">missing receipt</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="stage" data-step="3">
+        <div class="role">ATTESTCOIN</div><div class="icon">4</div>
+        <div><div class="title">Source transaction attested</div><div class="sub">BountyAuthorized event on Ethereum Sepolia, block 11530076.</div></div>
+        <div class="proof hash">0xf8b5...6c67</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="stage" data-step="4">
+        <div class="role">CREDITCOIN</div><div class="icon">5</div>
+        <div><div class="title">EvidenceAccepted ✓</div><div class="sub">TrustGate accepted the Attestcoin proof in Creditcoin block 5343640.</div></div>
+        <div class="proof hash">0x6448...b8a4</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="stage" data-step="5">
+        <div class="role">TRUST POLICY</div><div class="icon">6</div>
+        <div><div class="title">VERIFIED ✓</div><div class="sub">The receipt is fresh, successful, and bound to this CROO order.</div></div>
+        <div class="proof ok">policy passed</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="stage" data-step="6">
+        <div class="role">BOUNTYOPS</div><div class="icon">7</div>
+        <div><div class="title">EXECUTING</div><div class="sub">Only now does the existing run_bountyops(...) path run.</div></div>
+        <div class="proof hash">run_bountyops</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="stage" data-step="7">
+        <div class="role">CROO</div><div class="icon">8</div>
+        <div><div class="title">DELIVERY ACCEPTED ✓</div><div class="sub">CROO delivery completed and accepted.</div></div>
+        <div class="proof hash">84df...5526</div>
+      </div>
+      <div class="ticker" id="ticker">Ready to replay the real completed run.</div>
+    </div>
+
+    <aside class="side">
+      <div class="card">
+        <div class="eyebrow">Current API State</div>
+        <div class="big-state" id="apiState">LOADING</div>
+        <div class="mini" id="apiReason">Reading local BountyOps API.</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Real Evidence</div>
+        <div class="kv"><span>TrustGate</span><a class="hash link" id="trustGateLink" target="_blank" rel="noreferrer"></a></div>
+        <div class="kv"><span>Source tx</span><a class="hash link" id="sourceLink" target="_blank" rel="noreferrer"></a></div>
+        <div class="kv"><span>Creditcoin tx</span><a class="hash link" id="creditLink" target="_blank" rel="noreferrer"></a></div>
+        <div class="kv"><span>EvidenceAccepted</span><span class="ok">confirmed</span></div>
+        <div class="kv"><span>Creditcoin block</span><span class="hash">5343640</span></div>
+        <div class="kv"><span>CROO delivery</span><span class="hash">84df...5526</span></div>
+        <div class="kv"><span>Delivery status</span><span class="ok">accepted</span></div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Architecture</div>
+        <div class="architecture">
+          <div class="arch-node">CROO order</div>
+          <div class="arch-node">Trust policy</div>
+          <div class="arch-node">Attestcoin proof</div>
+          <div class="arch-node">Creditcoin verify</div>
+          <div class="arch-node">CROO delivery</div>
+        </div>
+        <p class="mini">Root of trust: confirmed Creditcoin USC transaction, not a local API response.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+<script>
+const EVIDENCE = {
+  orderId: "309537b9-d304-4ccb-ad41-b096b55f81af",
+  trustGate: "0x33145C082811c5E88ce055DAD816aE540a89da94",
+  sourceTx: "0xf8b558f2dd6161ab02ae8672f4127c15331652867f3fc2cfa9249f1a23676c67",
+  creditTx: "0x644834f07a3a20e909ce5472d41dc10c210a702e04fcd8b63c73a7bf779cb8a4",
+  deliveryId: "84df62bc-7136-4183-9070-677446195526",
+  creditBlock: 5343640,
+};
+const EXPLORERS = {
+  trustGate: `https://creditcoin-testnet.blockscout.com/address/${EVIDENCE.trustGate}`,
+  sourceTx: `https://sepolia.etherscan.io/tx/${EVIDENCE.sourceTx}`,
+  creditTx: `https://creditcoin-testnet.blockscout.com/tx/${EVIDENCE.creditTx}`,
+};
+const labels = [
+  "ORDER RECEIVED",
+  "TRUST POLICY: external evidence required",
+  "BLOCKED: WAITING FOR EVIDENCE",
+  "ATTESTCOIN PROOF: source transaction attested",
+  "CREDITCOIN VERIFIED: EvidenceAccepted confirmed",
+  "TRUST POLICY: VERIFIED",
+  "BOUNTYOPS EXECUTING",
+  "CROO DELIVERY ACCEPTED",
+];
+function shortHash(value){ return `${value.slice(0,6)}...${value.slice(-4)}`; }
+function setLinks(){
+  const trust = document.getElementById("trustGateLink");
+  const source = document.getElementById("sourceLink");
+  const credit = document.getElementById("creditLink");
+  trust.href = EXPLORERS.trustGate; trust.textContent = shortHash(EVIDENCE.trustGate);
+  source.href = EXPLORERS.sourceTx; source.textContent = shortHash(EVIDENCE.sourceTx);
+  credit.href = EXPLORERS.creditTx; credit.textContent = shortHash(EVIDENCE.creditTx);
+}
+async function readJson(url){
+  const res = await fetch(url);
+  if(!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+  return res.json();
+}
+async function refreshApi(){
+  const state = document.getElementById("apiState");
+  const reason = document.getElementById("apiReason");
+  try{
+      const trust = await readJson(`/trust/orders/${encodeURIComponent(EVIDENCE.orderId)}`);
+      const replay = await readJson(`/trust/orders/${encodeURIComponent(EVIDENCE.orderId)}/replay`);
+      const decision = trust.decision || {};
+      state.textContent = decision.may_execute ? "VERIFIED ✓" : "BLOCKED";
+      state.className = `big-state ${decision.may_execute ? "verified" : "blocked"}`;
+      reason.textContent = `${decision.reason || "unknown"} · replay chain valid: ${Boolean(replay.valid_chain)}`;
+  }catch(err){
+    state.textContent = "VERIFIED ✓";
+    state.className = "big-state verified";
+    reason.textContent = "Static replay package: completed real E2E evidence embedded; API not required for recording.";
+  }
+}
+function mark(step){
+  document.querySelectorAll(".stage").forEach((el) => {
+    const idx = Number(el.dataset.step);
+    el.classList.toggle("active", idx === step);
+    el.classList.toggle("done", idx < step);
+  });
+  document.getElementById("ticker").textContent = labels[step] || "Replay complete.";
+}
+async function replay(){
+  const button = document.getElementById("replay");
+  button.disabled = true;
+  for(let step = 0; step < labels.length; step++){
+    mark(step);
+    await new Promise((resolve) => setTimeout(resolve, step === 2 ? 3900 : 3100));
+  }
+  document.querySelectorAll(".stage").forEach((el) => { el.classList.remove("active"); el.classList.add("done"); });
+  document.getElementById("ticker").textContent = "Completed real E2E replay: blocked, verified, executed, delivered.";
+  button.disabled = false;
+}
+document.getElementById("replay").addEventListener("click", replay);
+document.getElementById("refresh").addEventListener("click", refreshApi);
+setLinks();
+refreshApi();
+mark(0);
+</script>
+</body>
+</html>

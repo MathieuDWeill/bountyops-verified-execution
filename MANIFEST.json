@@ -1,0 +1,51 @@
+{
+  "name": "BountyOps Verified Execution",
+  "iteration": 5,
+  "target_repo": "bountyops-attestcoin-v5",
+  "target_chain": {
+    "name": "Creditcoin USC testnet",
+    "chain_id": 102031,
+    "verifier": "0x0FD2"
+  },
+  "status": "completed_real_e2e_release_package",
+  "proof": {
+    "trust_gate": "0x33145C082811c5E88ce055DAD816aE540a89da94",
+    "source_tx": "0xf8b558f2dd6161ab02ae8672f4127c15331652867f3fc2cfa9249f1a23676c67",
+    "creditcoin_verification_tx": "0x644834f07a3a20e909ce5472d41dc10c210a702e04fcd8b63c73a7bf779cb8a4",
+    "creditcoin_block": 5343640,
+    "croo_delivery": "84df62bc-7136-4183-9070-677446195526"
+  },
+  "files": [
+    "CODEX_FINALIZE.md",
+    "README.md",
+    "README_FEATURE.md",
+    "contracts/BountyOpsTrustGate.sol",
+    "contracts/INativeQueryVerifier.sol",
+    "contracts/SourceEvidenceEmitter.sol",
+    "demo/trust_console.html",
+    "docs/TESTNET_PROOF.md",
+    "docs/ATTESTCOIN_INTEGRATION.md",
+    "docs/BUILDC_CTC_SUBMISSION.md",
+    "docs/CROO_PITCH.md",
+    "docs/ITERATIONS.md",
+    "scripts/attestcoin_receipt_ingest.py",
+    "scripts/croo_provider_worker_trusted.py",
+    "scripts/local_smoke_demo.sh",
+    "scripts/pre_submission_check.py",
+    "scripts/render_demo_video_v2.py",
+    "src/bountyops/trust/__init__.py",
+    "src/bountyops/trust/croo_gate.py",
+    "src/bountyops/trust/engine.py",
+    "src/bountyops/trust/ledger.py",
+    "src/bountyops/trust/models.py",
+    "src/bountyops/trust/policy.py",
+    "src/bountyops/trust/providers.py",
+    "data/trust_receipts/309537b9-d304-4ccb-ad41-b096b55f81af.json",
+    "data/trust_replay/309537b9-d304-4ccb-ad41-b096b55f81af.jsonl",
+    "dist/demo_video/bountyops_verified_execution_demo_v2.mp4",
+    "dist/demo_video/bountyops_verified_execution_demo_v2_contact_sheet.jpg",
+    "tests/test_contract_invariants.py",
+    "tests/test_trust_engine.py",
+    "tests/test_trust_replay.py"
+  ]
+}

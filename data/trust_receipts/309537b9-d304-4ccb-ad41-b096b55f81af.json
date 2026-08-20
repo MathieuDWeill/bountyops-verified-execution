@@ -1,0 +1,20 @@
+{
+  "receipts": [
+    {
+      "chain_key": 1,
+      "decoded_claims": {
+        "order_bytes": "0x26a52adef8d27c03d30fa5de89f49bb1a243799e2118d400bbc8a8750bf6cd08",
+        "order_id": "309537b9-d304-4ccb-ad41-b096b55f81af"
+      },
+      "proof_digest": "0x3053e0f26958bec7539730c6002e19611494baaa775b12fba0b6609a64ef604f",
+      "receipt_status": 1,
+      "requirement_name": "buyer_authorization",
+      "source_block": 11530076,
+      "source_tx_hash": "0xf8b558f2dd6161ab02ae8672f4127c15331652867f3fc2cfa9249f1a23676c67",
+      "transaction_index": 102,
+      "verification_tx_hash": "0x644834f07a3a20e909ce5472d41dc10c210a702e04fcd8b63c73a7bf779cb8a4",
+      "verified_at_unix": 1787242187,
+      "verifier_contract": "0x33145C082811c5E88ce055DAD816aE540a89da94"
+    }
+  ]
+}

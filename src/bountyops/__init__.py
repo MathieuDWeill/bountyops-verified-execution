@@ -1,0 +1,1 @@
+"""BountyOps public hackathon package."""

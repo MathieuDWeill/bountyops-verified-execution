@@ -1,0 +1,21 @@
+{
+  "video": "/Users/mathieu/Project/06_DoraHacks/bountyops-attestcoin-v5/dist/demo_video/bountyops_verified_execution_demo_v2.mp4",
+  "contact_sheet": "/Users/mathieu/Project/06_DoraHacks/bountyops-attestcoin-v5/dist/demo_video/bountyops_verified_execution_demo_v2_contact_sheet.jpg",
+  "duration_seconds": 66.330667,
+  "resolution": "1920x1080",
+  "voice": "en-US-GuyNeural",
+  "voice_rate": "+28%",
+  "real_evidence": {
+    "order": "309537b9-d304-4ccb-ad41-b096b55f81af",
+    "trust_gate": "0x33145C082811c5E88ce055DAD816aE540a89da94",
+    "source_tx": "0xf8b558f2dd6161ab02ae8672f4127c15331652867f3fc2cfa9249f1a23676c67",
+    "credit_tx": "0x644834f07a3a20e909ce5472d41dc10c210a702e04fcd8b63c73a7bf779cb8a4",
+    "credit_block": "5343640",
+    "delivery": "84df62bc-7136-4183-9070-677446195526"
+  },
+  "explorer_captures": {
+    "source": "https://eth-sepolia.blockscout.com/api/v2/transactions/0xf8b558f2dd6161ab02ae8672f4127c15331652867f3fc2cfa9249f1a23676c67",
+    "credit": "https://creditcoin-testnet.blockscout.com/api/v2/transactions/0x644834f07a3a20e909ce5472d41dc10c210a702e04fcd8b63c73a7bf779cb8a4"
+  },
+  "note": "V2 visual replay of completed real E2E; no new transactions are submitted."
+}
